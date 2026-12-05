@@ -1,0 +1,46 @@
+class Solution(object):
+    def myAtoi(self, s):
+        """
+        :type s: str
+        :rtype: int
+        """
+        n = len(s)
+        i = 0
+        sign = 1
+        result = 0
+        min_int = -2**31
+        max_int = 2**31 - 1
+
+        while i < n and s[i] == " ":
+            i += 1
+
+        if i < n and (s[i] == "-" or s[i] == "+"):
+            if s[i] == "-":
+                sign = -1
+            i += 1
+
+        digits = {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 6,
+            "7": 7,
+            "8": 8,
+            "9": 9,
+        }
+
+        while i < n and s[i] in digits:
+            result = result * 10 + digits[s[i]]
+            i += 1
+
+        result = sign * result
+
+        if result < min_int:
+            return min_int
+        if result > max_int:
+            return max_int
+
+        return result
